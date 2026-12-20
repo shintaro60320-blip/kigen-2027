@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>個人事業主の期限カレンダー2027｜確定申告・消費税・償却資産をGoogleカレンダーに（無料）</title>
+<meta name="description" content="2027年に個人事業主が守る期限（確定申告・消費税・償却資産申告・源泉の納期の特例・予定納税など）を一覧に。自分に当てはまる項目だけ選んで、Googleカレンダーやスマホのカレンダーに入れられる .ics を作ります。登録不要・無料。">
+<meta property="og:title" content="個人事業主の期限カレンダー2027（無料・カレンダーに入る）">
+<meta property="og:description" content="当てはまる期限だけ選んで、自分のカレンダーへ。前日・1週間前の通知つき。">
+<meta property="og:image" content="https://shintaro60320-blip.github.io/kigen-2027/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--ink:#1f2a33;--sub:#5b6770;--bg:#f5f7f8;--line:#d7dee3;--acc:#1f6f5c;--warn:#a5522a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;line-height:1.7}
+header{max-width:980px;margin:0 auto;padding:28px 16px 6px}
+h1{font-size:clamp(22px,4.6vw,30px);margin:0}
+.lead{margin:6px 0 0;color:var(--sub)}
+main{max-width:980px;margin:0 auto;padding:10px 16px 50px}
+.box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+.q{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
+.q:last-child{border-bottom:0}
+.q b{width:100%;font-size:14px;color:var(--sub)}
+.q label{display:flex;gap:6px;align-items:center;font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--sub);font-weight:600}
+td.d{white-space:nowrap;font-weight:700}
+.tag{display:inline-block;font-size:12px;padding:0 8px;border-radius:999px;margin-left:6px;border:1px solid var(--line);color:var(--sub)}
+.tag.w{border-color:#e2b8a3;color:var(--warn)}
+tr.off{display:none}
+.src{font-size:12px}
+.src a{color:var(--sub)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:11px 16px;background:var(--acc);color:#fff;cursor:pointer}
+button.ghost{background:#fff;color:var(--acc);border:1px solid var(--acc)}
+.note{font-size:13px;color:var(--sub)}
+footer{text-align:center;font-size:13px;color:var(--sub);padding:0 16px 40px}
+footer a{color:inherit}
+@media(max-width:640px){th.s,td.s{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>個人事業主の期限カレンダー2027</h1>
+  <p class="lead">当てはまる項目だけ選んで、Googleカレンダーやスマホのカレンダーへ。前日と1週間前に通知が出ます。</p>
+</header>
+<main>
+  <section class="box" id="qs"><p class="note" style="margin:0 0 4px">当てはまる方を選ぶと、下の一覧とカレンダーに入る予定が変わります。</p></section>
+  <section class="box">
+    <div class="btns" style="margin:0 0 10px"><button id="ics0">この <span id="cnt">0</span> 件をカレンダーに入れる（.ics）</button></div>
+    <table><thead><tr><th>期限</th><th>やること</th><th class="s">出どころ</th></tr></thead><tbody id="rows"></tbody></table>
+    <div class="btns"><button id="ics">カレンダーに入れる（.ics）</button><button class="ghost" id="gc">Googleカレンダーへの入れ方</button></div>
+    <p class="note" id="gcnote" hidden>1. 「カレンダーに入れる」で .ics を保存　2. パソコンの Googleカレンダーで 設定 → インポート → ファイルを選ぶ。iPhone は保存した .ics をタップすると追加できます。</p>
+  </section>
+  <section class="box note">
+    <p><b>大事なこと</b>：日付は国税庁・自治体などの公式の発表をもとにしています。<span class="tag w">推測・要確認</span>が付いた日付はまだ公式の発表が無く、前の年の例から置いた仮の日付です（カレンダーでは件名に「仮」が付きます）。住民税・国民健康保険など自治体で違う物は、お住まいの市区町村の通知を正としてください。税の判断は税務署か税理士へ。</p>
+    <p>選んだ内容はこの端末の中だけで使い、どこにも送りません。</p>
+  </section>
+</main>
+<footer>作：アプリエ ｜ <a href="https://shintaro60320-blip.github.io/keihi-shiwake/">経費の科目しわけ表（無料）</a> ｜ <a href="https://shintaro60320-blip.github.io/">ほかの無料ツール</a></footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
