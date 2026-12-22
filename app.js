@@ -39,6 +39,16 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function icsEsc(s) { return String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n'); }
   function next(d) { var x = new Date(d + 'T00:00:00'); x.setDate(x.getDate() + 1); return x.getFullYear() + ('0' + (x.getMonth() + 1)).slice(-2) + ('0' + x.getDate()).slice(-2); }
+  // iCalendar の決まり：1行は75バイトまで。長い行は折り返し、続きの行は空白で始める
+  function fold(line) {
+    var enc = new TextEncoder(), out = '', n = 0;
+    Array.from(line).forEach(function (c) {
+      var b = enc.encode(c).length;
+      if (n + b > 74) { out += '\r\n '; n = 1; }
+      out += c; n += b;
+    });
+    return out;
+  }
   function makeIcs() {
     var L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//aprie//kigen-2027//JA', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:個人事業主の期限2027'];
     var stamp = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
@@ -53,7 +63,7 @@
         'END:VEVENT');
     });
     L.push('END:VCALENDAR');
-    return L.join('\r\n');
+    return L.map(fold).join('\r\n') + '\r\n';
   }
   function dl() {
     var blob = new Blob([makeIcs()], { type: 'text/calendar;charset=utf-8' });
